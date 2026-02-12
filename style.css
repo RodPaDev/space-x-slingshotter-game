@@ -1,0 +1,139 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { overflow: hidden; background: #000; font-family: 'Courier New', monospace; color: #fff; }
+canvas { display: block; }
+
+/* ── Overlay screens ── */
+.overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 10; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+}
+.overlay.active { pointer-events: all; opacity: 1; }
+
+.panel {
+  background: rgba(0, 8, 20, 0.92);
+  border: 1px solid rgba(80, 160, 255, 0.3);
+  border-radius: 8px;
+  padding: 40px 50px;
+  text-align: center;
+  max-width: 520px;
+  width: 90%;
+  box-shadow: 0 0 60px rgba(30, 80, 180, 0.15);
+}
+
+h1 {
+  font-size: 42px;
+  letter-spacing: 6px;
+  margin-bottom: 4px;
+  background: linear-gradient(135deg, #6af, #c6f);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.subtitle {
+  font-size: 13px; color: #6af; letter-spacing: 3px; margin-bottom: 30px;
+}
+
+/* ── Controls / how to play ── */
+.keys-section {
+  text-align: left; margin: 20px 0;
+  background: rgba(255,255,255,0.04); border-radius: 6px; padding: 16px 20px;
+}
+.keys-section h3 {
+  font-size: 12px; letter-spacing: 2px; color: #6af; margin-bottom: 10px;
+}
+.key-row {
+  display: flex; align-items: center; margin: 6px 0; font-size: 13px; color: #aac;
+}
+.key-row kbd, .how-to-play kbd {
+  background: rgba(100,170,255,0.12); border: 1px solid rgba(100,170,255,0.25);
+  border-radius: 4px; padding: 2px 8px; margin-right: 12px;
+  font-family: 'Courier New', monospace; color: #8cf; min-width: 70px; text-align: center;
+  font-size: 12px;
+}
+.how-to-play {
+  font-size: 13px; color: #aac; line-height: 1.7;
+}
+.how-to-play kbd { min-width: auto; margin: 0 4px; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block; margin: 8px;
+  padding: 12px 32px; font-family: 'Courier New', monospace; font-size: 15px;
+  background: rgba(100,170,255,0.1); color: #8cf; border: 1px solid rgba(100,170,255,0.35);
+  border-radius: 6px; cursor: pointer; letter-spacing: 2px;
+  transition: all 0.2s;
+}
+.btn:hover { background: rgba(100,170,255,0.25); border-color: #6af; color: #fff; }
+
+/* ── HUD ── */
+#hud {
+  position: fixed; top: 0; left: 0; width: 100%; padding: 16px 24px;
+  z-index: 5; display: none;
+  font-size: 13px; letter-spacing: 1px;
+}
+#hud.active { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.hud-left, .hud-right { display: flex; flex-direction: column; gap: 6px; }
+.hud-right { text-align: right; }
+
+.hud-bar-container {
+  width: 180px; height: 10px; background: rgba(255,255,255,0.08);
+  border-radius: 5px; overflow: hidden; margin-top: 3px;
+}
+.hud-bar {
+  height: 100%; border-radius: 5px; transition: width 0.3s, background 0.3s;
+}
+.life-bar { background: linear-gradient(90deg, #f44, #4f4); }
+
+.hud-label { color: #6af; font-size: 11px; letter-spacing: 2px; }
+.hud-value { color: #fff; font-size: 18px; font-weight: bold; }
+
+/* ── Leaderboard ── */
+.leaderboard { margin: 16px 0; max-height: 260px; overflow-y: auto; }
+.leaderboard table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.leaderboard th {
+  color: #6af; font-size: 11px; letter-spacing: 2px;
+  border-bottom: 1px solid rgba(100,170,255,0.2); padding: 6px;
+}
+.leaderboard td {
+  padding: 5px 6px; color: #aac;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.leaderboard td:first-child { color: #6af; }
+
+/* ── Game over ── */
+.score-display { font-size: 48px; color: #6af; margin: 10px 0; font-weight: bold; }
+.score-label { font-size: 12px; color: #668; letter-spacing: 3px; }
+
+#nameInput {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(100,170,255,0.3);
+  border-radius: 4px; padding: 8px 14px; color: #fff;
+  font-family: 'Courier New', monospace; font-size: 15px;
+  text-align: center; width: 200px; outline: none; margin: 10px 0;
+}
+#nameInput:focus { border-color: #6af; }
+
+.hint { font-size: 11px; color: #446; margin-top: 12px; }
+
+/* ── Floating status ── */
+.status-text {
+  position: fixed; bottom: 50px; left: 50%; transform: translateX(-50%);
+  z-index: 6; font-size: 14px; color: #6af; letter-spacing: 2px;
+  opacity: 0; transition: opacity 0.3s;
+  text-shadow: 0 0 20px rgba(100,170,255,0.5);
+  pointer-events: none;
+}
+.status-text.active { opacity: 1; }
+
+/* ── Warning flash ── */
+@keyframes warningPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.15; }
+}
+.warning-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: #f00; z-index: 4; pointer-events: none;
+  animation: warningPulse 0.8s infinite;
+  display: none;
+}
+.warning-overlay.active { display: block; }
