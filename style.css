@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --bg: #050910;
+  --panel: rgba(8, 12, 24, 0.88);
+  --accent: #87d6ff;
+  --text: #f4f8ff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #091728, var(--bg));
+  color: var(--text);
+}
+
+canvas {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  min-width: 300px;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hud-row.small {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 560px;
+  max-height: fit-content;
+  z-index: 3;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--panel);
+  padding: 24px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+}
+
+.panel h1,
+.panel h2,
+.panel p {
+  margin-top: 0;
+}
+
+ul {
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+button {
+  background: linear-gradient(180deg, #8cd8ff, #56a0dc);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #031227;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+input {
+  margin-top: 4px;
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+kbd {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+ol {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-left: 24px;
+}
+
+ol li {
+  margin-bottom: 6px;
+}
